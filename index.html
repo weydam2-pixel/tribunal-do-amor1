@@ -44,6 +44,19 @@ body {
     border-radius: 12px;
 }
 
+/* TEXTO DA LIBERAÇÃO */
+.texto-liberacao {
+    max-width: 700px;
+    margin: 20px auto 10px;
+    padding: 16px;
+    border: 1px solid #c89b3c;
+    border-radius: 12px;
+    background: rgba(10,20,30,0.6);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ÁREA DOS BOTÕES */
 .area-botoes {
     position: absolute;
     right: 90px;
@@ -66,9 +79,15 @@ button:hover {
     transform: scale(1.08);
 }
 
-.autorizar { background: linear-gradient(#1e7f3a, #145c2a); }
-.negar { background: linear-gradient(#7f1e1e, #5c1414); }
+.autorizar {
+    background: linear-gradient(#1e7f3a, #145c2a);
+}
 
+.negar {
+    background: linear-gradient(#7f1e1e, #5c1414);
+}
+
+/* OVERLAY FINAL */
 .overlay {
     position: fixed;
     inset: 0;
@@ -107,6 +126,15 @@ button:hover {
 <div class="container">
     <h1>Liberação do Luis</h1>
 
+    <!-- TEXTO DO CONVITE -->
+    <div class="texto-liberacao">
+        <strong>Pedido oficial de liberação</strong><br><br>
+        A presente solicitação tem como objetivo avaliar a liberação do réu <strong>Luis</strong> para participar da
+        <strong>Noite da Pizza & Jogos</strong>, que ocorrerá no dia <strong>20/12</strong>, às <strong>19h</strong>.<br><br>
+        O evento envolverá pizza, jogos, risadas, possíveis derrotas no LoL e retorno garantido ao lar.<br><br>
+        ⚖️ O tribunal agora aguarda a decisão final.
+    </div>
+
     <div class="imagem-box">
         <img src="https://imgur.com/fdL1Bze.png" alt="Thresh">
 
@@ -122,12 +150,12 @@ button:hover {
     <img src="https://imgur.com/QJUpNGD.png" alt="Vitória">
 </div>
 
-<!-- 🔊 ÁUDIO FUNDO -->
+<!-- ÁUDIO FUNDO -->
 <audio id="audioFundo" loop preload="auto">
     <source src="todos-a-bordo_HYSIAqt.mp3" type="audio/mpeg">
 </audio>
 
-<!-- 🔊 ÁUDIO AUTORIZAR -->
+<!-- ÁUDIO AUTORIZAR -->
 <audio id="audioVitoria" preload="auto">
     <source src="yasuo-venha-para-o-lado-sombrio.mp3" type="audio/mpeg">
 </audio>
@@ -140,7 +168,7 @@ const negar = document.getElementById("negar");
 const autorizar = document.getElementById("autorizar");
 const overlay = document.getElementById("overlay");
 
-// PRIMEIRO CLIQUE (OBRIGATÓRIO NO CELULAR)
+// PRIMEIRO CLIQUE
 start.addEventListener("click", () => {
     audioFundo.volume = 0.6;
     audioFundo.play().catch(()=>{});
